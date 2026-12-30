@@ -1,57 +1,36 @@
-# Binary and three-valued reconstruction from higher autocorrelations on finite abelian groups
+# Five-Spots
 
-**Plasma Lemon, project direction. ChatGPT generated the proof and tests.**
+**Binary and three-valued reconstruction from higher autocorrelations on finite abelian groups**
 
-[Original manuscript, v1.0](https://github.com/plasma-lemon/Five-Spots/blob/v1.0/main.tex) · [Lean proof](FiveSpotsComplete.lean) · [How to check it](#checking-the-lean-proof)
+Plasma Lemon, project direction. ChatGPT generated the proof and tests.
 
-Lean 4.37.1 with Mathlib checked the main theorem for every positive rank. The formalization uses alternative arguments for some steps in the manuscript. Independent review and priority checks remain open.
+[Original manuscript](https://github.com/plasma-lemon/Five-Spots/blob/v1.0/main.tex) · [Illustrated review](https://github.com/plasma-lemon/Five-Spots/blob/v1.0/Five-Spots-Review.pdf) · [Original Lean file](https://github.com/plasma-lemon/Five-Spots/blob/55e49aa2b44462f4c683631c03c79a4356e644e8/FiveSpotsComplete.lean) · [Provenance and references](formalization.yaml)
 
-## What can six spots tell us?
+This branch prepares a self-contained snapshot for checking with Lean Comparator. A branch name is not evidence of registration, independent human review or priority.
 
-Take a repeating black-and-white grid. Slide a pattern of dots over it and count the positions where every dot lands on black. Do this for every possible shape of up to six dots, keeping the orientation fixed. Does this information determine the grid up to a shift?
+## What the theorem says
 
-Yes, on a two-dimensional periodic rectangular grid. A pair of 60 by 12 patterns demonstrates that five is insufficient in general. The 6 by 6 grid has a smaller limit, four, according to two exact computational checks that share some code.
+Imagine sliding a stencil over a repeating black-and-white grid. For every pattern of up to six dots, count how many translations put all the dots on black. These counts determine any such two-dimensional rectangular grid up to translation. Five can fail. With values 0, 1 and 2, the corresponding measurement multiplies the covered values before summing over all origins, and nine positions can be needed.
 
-For finite abelian groups of rank $r \ge 1$, the worst-case reconstruction orders are $2r+2$ for binary arrays and $3r+3$ for arrays with values 0, 1 and 2. One group of each rank attains both bounds. Here rank means the minimum number of generators. The data include the sum of products for every offset list from length one through the stated order, with repetitions allowed. Reconstruction is up to translation.
+More generally, for each positive rank $r$ the worst-case orders over finite abelian groups of that rank are $2r+2$ for binary data and $3r+3$ for three values. The rank is the least number of generators. Both thresholds are attained on a common group of rank $r$. All lists of offsets through the stated length are available and repetitions are allowed. Rotations and reflections are not identified.
 
-The three-valued result attains the rational upper bound of [Casper and Orozco](https://arxiv.org/abs/2503.21022). The [cyclic candidate proof of Babanskyy](https://hexagonmath.org/2610.00616v1) supplies an important special case. See the note for further references and priority questions.
+## What to check
 
-## Checking the Lean proof
+Start with [Challenge.lean](Challenge.lean). Its definitions encode group operations, rank, a complete enumeration, the two types of data and the meaning of sufficiency and exact attainment. It does not import the proof. Its only deliberate placeholder is for the statement to be compared. Independently review these definitions against the manuscript before trusting a machine comparison.
 
-Start with [the main theorem](FiveSpotsComplete.lean#L7775-L7777) and [the definitions of sufficiency and attainment](FiveSpotsComplete.lean#L7572-L7593). The only premise of `FiveSpotsComplex.five_spots` is that the rank is positive. `UpperBounds` gives both universal guarantees. `CommonMaximum` supplies a group of exactly that rank where every smaller order fails for the corresponding alphabet.
+[FiveSpotsComplete.lean](FiveSpotsComplete.lean) contains the proof, with no placeholders. The source from the main branch is unchanged below its import except for the module visibility header. The theorem compared is `FiveSpotsComplex.five_spots`. Its only hypothesis is positive rank. It proves `FiveSpots.UpperBounds r ∧ FiveSpots.CommonMaximum r`. The two modules define the same names separately. Do not import them together.
 
-The formal proof uses convolution in the cyclic case, direct inversion for the final parity argument and a direct proof of the upper bound for natural-valued signals. It checks the [distinct three-valued offsets](FiveSpotsComplete.lean#L7475-L7480) in the manuscript.
+The original pre-module proof was checked with Lean 4.37.1 and Mathlib. The axiom report for the main theorem listed only `propext`, `Classical.choice` and `Quot.sound`. The proof handles the numerical upper bound internally and uses different arguments for some intermediate steps. A successful comparison establishes agreement with the formal statement, leaving the interpretation of that statement and the literature comparison for readers.
 
-**Online.** Download [FiveSpotsComplete.lean](FiveSpotsComplete.lean) and open it in the [Lean web editor](https://live.lean-lang.org/) with Lean 4.37.1 and Mathlib. Expand **All Messages** and wait for the last command. The checked run produced seven theorem types and seven axiom reports, with no errors or warnings. Style linting is disabled in the file.
+## Reproduce
 
-**Local.** With Lean's toolchain manager installed, run these commands from the repository root. The first run needs network access. The project pins Lean 4.37.1 and the [Mathlib v4.37.1 commit](https://github.com/leanprover-community/mathlib4/commit/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
+Use a clean checkout on Linux with elan and bubblewrap. The manifest pins Mathlib and its dependencies. Run the following from the project root.
 
 ```sh
-lake update
-lake exe cache get
-lake env lean -t 0 FiveSpotsComplete.lean
+lake exe cache get Mathlib.RingTheory.RootsOfUnity.Complex
+lake comparator --json
 ```
 
-Check the full output for errors and look for these final messages.
+The [branch check](.github/workflows/five-spots.yml) calls the full Palomar verification workflow at [e6254aed](https://github.com/PalomarRegistry/PalomarSubmission/commit/e6254aed82dfc3bace3b4a7109c2c29a1cca56e8) on GitHub-hosted runners. Its report is advisory. The committed [configuration](comparator.json) leaves selection of external checkers to the verifier. For the original manuscript, supporting examples and computational tests see [version 1.0](https://github.com/plasma-lemon/Five-Spots/tree/v1.0).
 
-```text
-FiveSpotsComplex.five_spots : ∀ (r : ℕ), 1 ≤ r → FiveSpots.UpperBounds r ∧ FiveSpots.CommonMaximum r
-'FiveSpotsComplex.five_spots' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-The SHA-256 of the checked UTF-8 source with LF line endings is `ab5be13579c8f7740ac3ceb00c099fc2f8cde0fea51f89972b9ca7d2338ea9d9`.
-
-## Review and reproduce
-
-- [Five-Spots-Review.pdf](Five-Spots-Review.pdf) contains the proof and illustrated checks. Start on page 4 to scrutinize the parity argument.
-- [main.tex](main.tex) is the manuscript source with the general proof. The review PDF is a separate document. Compilation of the source remains unverified.
-- [GUIDE.md](GUIDE.md) describes the finite calculations and limitations.
-- Run `python recheck.py` from the extracted folder with Python 3.10 or newer. No external libraries or network access are needed. Compare with [results.txt](results.txt).
-
-## How to challenge the claim
-
-A counterexample needs two arrays of the same size, the exact coordinates and conventions, evidence that every translation fails, and equality of all required correlations through the threshold. A specific gap in the proof or a reference establishing the same theorem would also be valuable.
-
-## Credit
-
-Plasma Lemon (project direction). *Binary and three-valued reconstruction from higher autocorrelations on finite abelian groups*. Candidate proof, v1.0, 29 December 2026. ChatGPT generated the proof, computational tests and text. Please include the link to the version you examined when citing this work.
+[CC BY 4.0](LICENSE) applies to this branch’s submission files (the two Lean modules, this README, the Comparator and Lake configuration, toolchain pin, formalization metadata and preflight workflow). The license does not change the terms of the original release or the other inherited files. Dependencies retain their own licenses.

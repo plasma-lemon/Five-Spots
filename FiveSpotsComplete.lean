@@ -1,4 +1,9 @@
-import Mathlib.RingTheory.RootsOfUnity.Complex
+module
+
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+
+@[expose] public section
+
 /-!
 # Five-Spots v1.0 | Exact binary and three-valued reconstruction orders
 

@@ -1,0 +1,185 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Five-Spots",
+    "description": "For each positive rank r the maximum reconstruction order over finite abelian groups of that rank is 2r+2 for binary functions and 3r+3 for functions valued in {0,1,2}. One group of each rank attains both maxima. The data are sums of products over all translates for all offset lists of lengths one through the specified order, with repetitions allowed. Reconstruction is up to translation.",
+    "authors": [
+      "Plasma Lemon"
+    ],
+    "license": "CC-BY-4.0",
+    "responsible_maintainers": [
+      "Plasma Lemon"
+    ]
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "math.CA"
+    ],
+    "msc2020": [
+      "05E18",
+      "43A25"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Binary and three-valued reconstruction from higher autocorrelations on finite abelian groups",
+      "authors": [
+        "Plasma Lemon"
+      ],
+      "contributors": [
+        {
+          "name": "Plasma Lemon",
+          "role": "Project direction"
+        },
+        {
+          "name": "ChatGPT",
+          "role": "Generated the mathematical proof, manuscript and tests"
+        }
+      ],
+      "type": "manuscript",
+      "id": "https://github.com/plasma-lemon/Five-Spots/blob/1680de10e9f15a750d9243ae8d8877e745bc0aa6/main.tex",
+      "location": "Five-Spots v1.0, main theorem in section 1",
+      "relationship": "formalizes",
+      "note": "The formalization verifies the statement via some different intermediate arguments. Mathematical priority remains open."
+    },
+    {
+      "title": "Reconstructing rational functions on finite Abelian groups with higher autocorrelations",
+      "authors": [
+        "W. Riley Casper",
+        "Bobby Orozco"
+      ],
+      "id": "https://arxiv.org/abs/2503.21022v2",
+      "relationship": "background",
+      "note": "The rational upper bound and the related parity mechanism in Example 4.4. The Lean proof derives the needed upper bound internally."
+    },
+    {
+      "title": "Binary Reconstruction from the Fourth Deck: Torsion Phases, Local Gluing, and Sign Extinction",
+      "authors": [
+        "Oleksiy Babanskyy"
+      ],
+      "id": "https://hexagonmath.org/2610.00616v1",
+      "relationship": "background",
+      "note": "The cyclic binary case and the finite fibre method."
+    },
+    {
+      "title": "The Reconstructibility of Finite Abelian Groups",
+      "authors": [
+        "Luke Pebody"
+      ],
+      "id": "https://doi.org/10.1017/S0963548303005807",
+      "relationship": "background",
+      "note": "Set and multiset reconstruction. The full paper was unavailable in the project literature check."
+    },
+    {
+      "title": "Set Reconstruction on the Hypercube",
+      "authors": [
+        "Luke Pebody"
+      ],
+      "id": "https://arxiv.org/abs/1607.05675",
+      "relationship": "background",
+      "note": "Theorem 2 and Lemma 4 concern separated cosets and parity conditions."
+    },
+    {
+      "title": "The use of higher-order invariants in the determination of generalized Patterson cyclotomic sets",
+      "authors": [
+        "F. Alberto Grünbaum",
+        "Calvin C. Moore"
+      ],
+      "id": "https://doi.org/10.1107/S0108767394009827",
+      "relationship": "background",
+      "note": "Appendix Lemma 1 is a precedent for the local character argument."
+    },
+    {
+      "title": "Higher-Order Autocorrelations on Finite Abelian Groups",
+      "authors": [
+        "Aaron Agulnick",
+        "Toby Busick-Warner"
+      ],
+      "id": "https://arxiv.org/abs/2604.13310",
+      "relationship": "background",
+      "note": "Related reconstruction results under Fourier support hypotheses."
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "https://github.com/plasma-lemon/Five-Spots/blob/55e49aa2b44462f4c683631c03c79a4356e644e8/FiveSpotsComplete.lean",
+      "relationship": "adapts",
+      "note": "The original proof was checked using Lean 4.37.1 with Mathlib. This snapshot adds module visibility declarations, a separate statement and reproducible comparison configuration."
+    },
+    {
+      "id": "https://github.com/MatlabMonkey/pebody-conjecture-lean/blob/c22f55f3273291dcfa0747d3aacaddbf7ced3491/PebodyConjecture.lean",
+      "relationship": "other",
+      "note": "Prior formalization of the cyclic binary case. No dependency on its code."
+    },
+    {
+      "id": "https://github.com/gearashi/stemularity-lean-proofs/blob/5870d976a078e1a325abf46602ff3a35bac92ac4/proofs/pebody-four-deck/PebodyFourDeck.lean",
+      "relationship": "other",
+      "note": "Another prior cyclic binary formalization. No dependency on its code."
+    }
+  ],
+  "status": {
+    "scope": "The universal bounds hold for all finite abelian groups of rank at most r, represented by a commutative additive group on Type with an exhaustive duplicate-free listing. Sharpness uses one group of exact rank r. The theorem does not assert every group needs these orders, cover distinct-only measurements for ternary signals, or establish robustness to noise.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "FiveSpotsComplex.five_spots",
+        "file": "FiveSpotsComplete.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      }
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "ChatGPT"
+        ],
+        "framework": "ChatGPT and Codex",
+        "tool_setup": "ChatGPT generated the argument, experiments, manuscript and Lean proof. Codex prepared the module adaptation and verification files. Lean, Mathlib, Python and the Lean web editor were used. Exact model versions for the full history were not recorded.",
+        "cost": {
+          "wall_time": "Not tracked",
+          "spend_usd": "Not tracked",
+          "hardware": "Local Windows PC and hosted tools"
+        },
+        "prompting_notes": "Plasma Lemon requested original research, counterexample searches, comparison with earlier work and full Lean verification of the published v1.0 statement."
+      }
+    ],
+    "notes": "Plasma Lemon directed the project. The AI generated the mathematical content and formalization and conducted the statement comparison. No independent human proof review is claimed."
+  },
+  "fidelity": {
+    "divergences": "The cyclic case uses a finite convolution argument. The final parity argument uses direct inversion, and the numerical upper bound is proved for natural-valued functions before specialization to Fin 3. A selector of size 30(r+1)+1 replaces the manuscript's prime selector. The formal proof verifies the two thresholds and their common attainment, not every line of the paper."
+  },
+  "review": {
+    "status": "self-assessed",
+    "reviewers": [],
+    "notes": "The project checked the original source with Lean and compared the formal definitions to the manuscript. The separate Challenge specification is derived from the same definitions. Its sole deliberate sorry is excluded from the proof counts. No external review of priority or statement fidelity is claimed."
+  },
+  "alignment": {
+    "namespace": "FiveSpotsComplex",
+    "statements": [
+      {
+        "source": "Five-Spots v1.0, section 1, main theorem",
+        "lean": "FiveSpotsComplex.five_spots",
+        "module": "FiveSpotsComplete",
+        "status": "proved",
+        "note": "The conjunction states both universal bounds and the existence of a group of exact rank with both exact thresholds."
+      }
+    ]
+  },
+  "acknowledgements": "Plasma Lemon, project direction. ChatGPT generated the proof and tests. The project uses Lean and Mathlib."
+}

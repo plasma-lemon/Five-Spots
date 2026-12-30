@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "FiveSpotsComplete",
+  "theorem_names": ["FiveSpotsComplex.five_spots"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
