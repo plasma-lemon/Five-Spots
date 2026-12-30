@@ -28,6 +28,28 @@ def mulN (x : P) : Nat → P
   | 0 => 0
   | n+1 => mulN x n + x
 
+/- Lean reuses the first pattern matcher of each shape in a module.
+The proof introduces the list matchers in total and Sp. Keeping those
+definitions here gives reads and Combo the same generated helpers in
+both modules. None of the four definitions below is a hypothesis. -/
+variable {I : Type}
+
+/-- Twice a group element. -/
+def dbl (a : P) := a + a
+
+/-- Membership in the subgroup of doubles. -/
+def Even (a : P) : Prop := ∃ w : P, a = dbl w
+
+/-- Sum of a function over a list, including multiplicities. -/
+def total (f : I → P) : List I → P
+  | [] => 0
+  | x::xs => f x + total f xs
+
+/-- Membership in the span of a list modulo the subgroup of doubles. -/
+def Sp : List P → P → Prop
+  | [], v => Even v
+  | x::xs, v => Sp xs v ∨ Sp xs (x+v)
+
 /-- A sum of nonnegative integer multiples of the listed elements, with a separate coefficient for each entry. -/
 def Combo : List P → P → Prop
   | [], x => x = 0
