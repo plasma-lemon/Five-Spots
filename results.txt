@@ -1,0 +1,49 @@
+Running adversary.py
+binary support 68 changed signs 16 first difference 6
+phase counts by order (None means infinitely many) {3: 1440, 4: 1440, 5: 1440, 6: 720}
+binary 6-point direct counts 9 10
+nine distinct site direct product sums 716 724
+ternary support 33 changed signs 16 first difference 9
+phase counts by order (None means infinitely many) {3: None, 4: None, 5: None, 6: 1440, 7: 1440, 8: 1440, 9: 720}
+All finite Fourier checks passed.
+Running supports.py
+support sets 524288 orbits 6170
+through order 3 unresolved supports 131747 example (1, 0, 0, 0, 2)
+quotient counts [('*', 113920), (1, 392541), (2, 17577), (3, 64), (4, 186)]
+through order 4 unresolved supports 8736 example (1, 0, 0, 0, 2)
+quotient counts [('*', 8520), (1, 515552), (2, 144), (3, 72)]
+through order 5 unresolved supports 5370 example (1, 0, 0, 0, 2)
+quotient counts [('*', 5370), (1, 518918)]
+through order 6 unresolved supports 0 example None
+quotient counts [(1, 524288)]
+Running remaining.py
+reflected pair ties through three, splits at ((0, 0), (0, 1), (0, 2), (1, 2)) 7 8
+exception (3, 0, 0, 5, 6) exact binary functions 0
+exception (3, 0, 0, 5, 9) exact binary functions 0
+exception (3, 0, 0, 6, 10) exact binary functions 0
+exception (7, 0, 1, 2, 4) exact binary functions 0
+Running pairs.py
+second pass: excess phase space for 456 supports, 7 orbits
+exceptional dimensions and counts [(7, 1), (8, 1), (9, 2), (10, 3)]
+free-bit assignments to test 4480
+All exceptions eliminated by exact binary feasibility tests.
+Running mixed.py
+P (4, 8) O (3, 5) tests 12 all character counts matched
+P (4, 4) O (5, 7) tests 12 all character counts matched
+P (2, 2, 4) O (3, 3, 5) tests 12 all character counts matched
+P (2, 2, 4, 4) O (3, 3) tests 12 all character counts matched
+P (2, 2, 2, 4, 8) O (3,) tests 12 all character counts matched
+P (2, 2, 2, 2, 2, 2, 2, 2) O (3,) tests 12 all character counts matched
+No unexplained phases in 72 mixed-order tests.
+Running threshold.py
+modulus 3 local reads 1 cases 6 bit-dependent 0
+modulus 3 local reads 2 cases 21 bit-dependent 0
+modulus 3 local reads 3 cases 56 bit-dependent 36
+modulus 5 local reads 1 cases 10 bit-dependent 0
+modulus 5 local reads 2 cases 55 bit-dependent 0
+modulus 5 local reads 3 cases 220 bit-dependent 60
+rank 1 sites 210 distinct probes 6 raw sums [212, 208]
+rank 2 sites 1260 distinct probes 9 raw sums [2912, 2920]
+rank 3 sites 11880 distinct probes 12 raw sums [55952, 55936]
+rank 4 sites 71280 distinct probes 15 raw sums [975872, 975904]
+All finite tests passed. No claim of formal verification or priority.

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please credit Plasma Lemon for project direction. ChatGPT generated the proof and tests. Cite the candidate version and include its release link."
+authors:
+  - name: "Plasma Lemon"
+title: "Binary and three-valued reconstruction from higher autocorrelations on finite abelian groups"
+version: "1.0"
+abstract: "Candidate proof and computational tests for worst-case reconstruction orders 2r+2 for binary signals and 3r+3 for signals with values 0, 1 and 2 on finite abelian groups of rank r. Independent proof review and priority checks remain open."
+keywords:
+  - "finite abelian groups"
+  - "set reconstruction"
+  - "higher autocorrelations"
+  - "combinatorics"

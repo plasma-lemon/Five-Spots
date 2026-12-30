@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cyc}[1]{C_{#1}}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\ee}{\varepsilon}
+\title{Binary and three-valued reconstruction from higher autocorrelations on finite abelian groups}
+\author{Plasma Lemon\\[2pt]\small Project direction}
+\date{Candidate proof, version 1.0\\29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For rank $r\ge1$ we propose that the worst-case cumulative reconstruction
+order for indicators is $2r+2$. On the same family of groups, signals
+with values in $\{0,1,2\}$ can need $3r+3$, attaining the known rational
+bound. The upper argument separates even multiples of frequencies
+from a remaining sign problem on the $2$-primary subgroup. We invite
+checks of the parity argument and of priority. No finite computation is
+needed for the proposed bounds.
+\end{abstract}
+
+\paragraph{Provenance.}
+Plasma Lemon directed the project and requested attempts to disprove the result.
+ChatGPT generated the proof and tests, and drafted the text. No independent human
+proof verification or claim of priority is represented here.
+
+\section{Setting and prior work}
+Write $G$ additively and let $r$ be its minimum number of generators.
+For arbitrary offsets in $G$, repetitions allowed, put
+\[
+ D_k f(t_1,\ldots,t_k)=\sum_{x\in G}\prod_{j=1}^k f(x+t_j).
+\]
+Order $K$ means all these data for $1\le k\le K$. Equivalence means
+translation. For indicators, repeating a factor has no effect, so
+this is the cumulative set deck in the convention of Pebody
+\cite{peb,hyper}. For other signals these are product sums, with no
+individual colour tests assumed.
+
+Casper and Orozco \cite{co} give $3r+3$ for rational signals and
+$2r+2$ for odd group order. Their Example 4.4 is relevant to the
+three-valued lower bound. See also \cite{ab} for support-dependent
+results. Babanskyy's candidate cyclic proof \cite{bab} supplies the
+finite-fibre idea used below for rank one. We include its local
+argument. The higher-rank argument instead uses six terms locally.
+The question of overlap with previous work, especially bounds on sets
+rather than multisets, remains open in this draft.
+
+\begin{theorem}
+The maximum reconstruction order over finite abelian groups of rank $r$
+is $2r+2$ for $\{0,1\}$ and $3r+3$ for $\{0,1,2\}$. A common group
+realizes the two maxima for every $r\ge1$.
+\end{theorem}
+
+\section{Upper bound for indicators}
+Let $f,g$ have equal data up to $K=2r+2$. The empty indicator is
+settled by $D_1$. Use the unnormalised Fourier transform
+$F(s)=\sum_x f(x)\overline{s(x)}$ on $\Gamma=\widehat G$, and
+write $J$ for the transform of $g$. Transforming $D_k$ in all offsets
+gives $|G|\prod_j F(s_j)$ when $\sum_j s_j=0$ and zero otherwise.
+Thus $D_2$ gives equal magnitudes. On the common support $S$ set
+$\rho=J/F$. Then $\rho(0)=1$, $\rho(-s)=\rho(s)^{-1}$ and
+\begin{equation}\label{rel}
+ \prod_j \rho(s_j)=1
+ \qquad(s_j\in S,\ \sum_j s_j=0,\ 1\le k\le K).
+\end{equation}
+For $s$ of order $n$, each unit $u$ modulo $n$ takes $s$ to a member
+$us$ of $S$. Indeed the automorphism $\zeta_n\mapsto\zeta_n^u$
+acts this way on both Fourier coefficients by rationality.
+
+\begin{lemma}\label{local}
+On $S+S$ the function $\Phi(a+b)=\rho(a)\rho(b)$ is well defined.
+For every $s\in S$ its restriction to $2\gen{s}$ is a character.
+\end{lemma}
+\begin{proof}
+Well-definedness follows from four terms in \eqref{rel}. Every
+$2j$ modulo $n$ is a sum of two units. Choose a residue avoiding
+$0,2j$ modulo each prime dividing $n$ and use the Chinese remainder
+theorem. At $2$ the exclusions coincide. Subtract that unit from $2j$
+to get the other. This puts $2\gen{s}$ inside $S+S$, with $s=0$
+immediate. If $r\ge2$, decompose $x,y,-(x+y)$ in this subgroup into
+pairs. Equation \eqref{rel} with six terms gives multiplicativity.
+
+For $r=1$ use the argument of \cite{bab}. For each positive integer
+$j$ invert $\rho^j F$, extended by zero off $S$, to obtain a real
+function $h_j$ by conjugate symmetry. Equation \eqref{rel} gives
+equality through four, hence by coincident offsets
+$\sum_x h_j(x)^2(h_j(x)-1)^2=0$. Every $h_j$ is binary. Two powers
+coincide by finiteness, so every $\rho(s)$ is a root of unity.
+A root of unity in $\Q(\zeta_n)$ has order dividing $n$ for even $n$
+and $2n$ for odd $n$. Indeed adjoining a root of order $d$ produces
+the cyclotomic field of order $\operatorname{lcm}(n,d)$, so the
+totients agree, which gives precisely those possibilities.
+For odd $n>1$ write $\rho(s)=\pm z$ with $z^n=1$. Galois conjugation
+at $2$ gives $\rho(2s)=\pm z^2$, while \eqref{rel} gives
+$\rho(2s)=\rho(s)^2=z^2$. Thus $\rho(s)^n=1$ in both cases.
+Galois conjugation now implies $\rho(us)=\rho(s)^u$ on unit multiples,
+so the two-unit representation proves the claim.
+\end{proof}
+
+\paragraph{Gluing on $2H$.}
+Let $H=\gen{S}$. For each prime $p$ let $T$ be the primary part of
+$2H$ at $p$. The projections $v_s$ of $2s$ to $T$ belong to $2\gen{s}$
+by the Chinese remainder theorem and generate $T$. Choose among them
+lifts of a basis of $T/pT$, at most $r$ by the structure theorem
+(the $p$-torsion embeds in $\Gamma[p]$). These generate $T$, since
+the quotient by their span is a finite $p$-group equal to its own
+$p$-multiple.
+
+Assign $\Phi(v_s)$ to each chosen generator. Each relation among
+the chosen generators combines at most $r$ multiples. By
+Lemma~\ref{local} each multiple costs two terms of $S$ with the
+prescribed phase product. Equation \eqref{rel} gives consistency.
+Expressing any other $v_s$ as such a combination uses at most
+$2r+2$ terms including its own pair. Hence the character agrees there
+as well. Combining the primary characters gives a character on $2H$
+agreeing with $\Phi$ on every $2\gen{s}$, since the primary
+projections generate that cyclic subgroup.
+
+Extend this character to $\Gamma$. One can adjoin one element at
+a time by choosing a root of the value at its first positive multiple
+in the old subgroup. By duality dividing the phases by this character
+translates $g$. Write $\ee$ for the resulting phases. They are signs
+by the pair $(s,s)$. They are unchanged by unit multiples, since
+$us-s\in 2\gen{s}$ and the pair $(us,-s)$ has normalised product one.
+
+\begin{lemma}\label{parity}
+Write $H=P\times O$ for its $2$-primary and odd parts. After one
+further translation the residual sign depends only on the $O$ coordinate.
+\end{lemma}
+\begin{proof}
+For every $s=(a,o),t=(b,o)$ in $S$ give $v=a-b\in P$ the label
+$\ee(s)\ee(t)$, retaining the pair as part of the data. Work modulo
+$2P$ in $V=P/2P$ of dimension $d\le r$. It suffices to show that
+labels multiply to one along every minimal nonempty dependence in
+$V$. This includes zero vectors and parallel pairs. Each dependence
+splits into minimal ones by successive removal.
+
+Take a minimal dependence of size $h$. The first $h-1$ vectors are
+independent modulo $2P$. Complete them to a basis by $d-h+1$
+projections $c_j$ of support elements onto $P$, possible because
+$S$ generates $H$. The lifts generate $P$ as above. Write
+$\sum_{i=1}^h v_i=2w$ and express $-w$ in these lifts with integer
+coefficients $n_i,m_j$. Thus in $P$,
+\[
+ \sum_{i<h}(1+2n_i)v_i+v_h+\sum_j 2m_j c_j=0.
+\]
+Each odd multiple of a difference uses two terms. Choose a common
+unit equal to that multiplier modulo $\exp P$ and to one modulo
+$\exp O$. Apply it to $s$ and $-t$. The sum has odd coordinate zero
+and the product of signs is the label. Each $(2m_j c_j,0)$ belongs
+to $2\gen{u_j}$ for a support element $u_j$ projecting to $c_j$,
+again by the Chinese remainder theorem, hence costs two terms with
+normalised product one. This uses precisely
+$2h+2(d-h+1)=2d+2\le K$ terms. Equation \eqref{rel} forces the
+product of labels to be one.
+
+The labels therefore define a sign character on their span. Extend it
+linearly in the exponent to $V$, pull back to $H$, then extend as
+a circle character to $\Gamma$. Divide it out. For each pair with
+the same odd coordinate the signs now agree.
+\end{proof}
+
+\paragraph{Final parity argument.}
+Both functions descend to $G/H^\perp=\widehat H$ by Fourier inversion.
+Their transforms there have the common scale factor $1/|H^\perp|$
+relative to the old ones. First invert the $P$ coordinate. At any
+fixed spatial coordinate in $\widehat P$, the remaining unnormalised
+Fourier transforms on $\widehat O$ differ only by signs. Their
+differences are twice algebraic integers because the spatial entries
+are integers. Inverting on $O$ shows that $|O|(f-g)/2$ at each
+point is a rational algebraic integer and hence an integer.
+As $|O|$ is odd, $f-g$ is even. Binary entries force equality.
+Undoing both translations proves the binary upper bound.
+For three values the upper bound follows from \cite{co}.
+
+\section{Two lower bounds on one family}
+Put $m=r+1$, let $q_1=\cdots=q_r=3$, $q_m=5$, and choose a prime
+$L>\max(2m,5)$. With $\cyc n$ cyclic of order $n$, take
+\[
+ G=\cyc L\times\cyc 2^r\times\prod_{i=1}^m\cyc{q_i}
+ \simeq \cyc 6^{r-1}\times\cyc{30L}.
+\]
+In particular the rank is $r$. Write coordinates as $(s,z,u)$.
+For $\delta=0,1$ set $b_i=z_i$ for $i\le r$ and
+$b_m=\delta+\sum_{i=1}^r z_i$ modulo $2$. Any proper subcollection
+of these bits is uniform and independent at a uniform origin.
+
+\paragraph{Binary.}
+At selector $s=2i-2$ use the indicator of $u_i=0$ and at $s=2i-1$
+that of $u_i=b_i$. Elsewhere put zero. Condition on the origin
+selector. Offsets change each bit by a fixed flip and each residue
+by a fixed shift. A channel read once averages to $1/q_i$ over
+its private residue regardless of the bits. With fewer than $2m$
+reads, fewer than $m$ channels remain after averaging these out.
+Thus the counts coincide. The $2m$ consecutive selector offsets with
+other increments zero only fit starting at selector zero. They force
+all bits and residues to vanish, giving counts one and zero.
+
+\paragraph{Three values.}
+Put $a_i(u)=\mathbf{1}_{u=0}-\mathbf{1}_{u=1}$ in $\cyc{q_i}$ and let
+\[
+ f_\delta(s,z,u)=
+ \begin{cases}1+(-1)^{b_i}a_i(u_i)& s=i-1,\quad 1\le i\le m,\\
+ 1&\text{otherwise.}\end{cases}
+\]
+First use centred products of $f_\delta-1$. Conditional on the
+selector, a singleton channel averages to zero. The sign of a product
+averages to zero over $z$ unless all channel multiplicities have the
+same parity, since $z_i$ occurs in bits $i$ and $m$. If all are even
+the product is independent of $\delta$. All odd with no singleton
+requires at least $3m$ reads. Expanding uncentred products therefore
+gives agreement through $3m-1$.
+
+Take three offsets in each selector $i-1$, with zero bit increments
+and residue increments $0,e_{i+1},e_i$ respectively, with indices
+cyclic in $1,\ldots,m$. These are distinct since $m\ge2$. Only
+selector origin zero contributes to the centred product.
+Each residue contributes $\sum_u a_i(u)^2 a_i(u+1)=-1$.
+The bit sum contributes $2^r(-1)^\delta$. Hence the uncentred
+sums for $\delta=0$ minus $\delta=1$ differ by $(-1)^m2^{r+1}$,
+since proper subproducts agree. This proves both lower bounds.
+\hfill$\square$
+
+\paragraph{Scope.}
+The maxima concern rank, not each fixed group. On a periodic rectangular
+grid with $d$ axes the rank is at most $d$, and the examples have
+$d=r$ axes. Nothing here asserts stability under noise, angular
+averaging or missing offsets. Computations on specific supports are
+separate checks. See \cite{lat} for related phase-lattice methods.
+
+\begin{thebibliography}{9}
+\bibitem{peb} L. Pebody, The Reconstructibility of Finite Abelian Groups,
+\emph{Combinatorics, Probability and Computing} (2004),
+\href{https://doi.org/10.1017/S0963548303005807}{publisher abstract}.
+\bibitem{hyper} L. Pebody, Set Reconstruction on the Hypercube,
+\emph{Discrete Analysis} 2017, 17.
+\href{https://arxiv.org/abs/1607.05675}{arXiv:1607.05675}.
+\bibitem{co} W. R. Casper and B. Orozco, Reconstructing rational functions
+on finite Abelian groups with higher autocorrelations,
+\href{https://doi.org/10.1016/j.acha.2026.101908}{Appl. Comput. Harmon. Anal. 86, 101908}.
+See \href{https://arxiv.org/abs/2503.21022}{arXiv:2503.21022v2},
+Main Theorem and Example 4.4.
+\bibitem{ab} A. Agulnick and T. Busick-Warner, Higher-Order Autocorrelations
+on Finite Abelian Groups, \href{https://arxiv.org/abs/2604.13310}{arXiv:2604.13310}.
+\bibitem{bab} O. Babanskyy, Binary Reconstruction from the Fourth Deck,
+\href{https://hexagonmath.org/2610.00616v1}{Hexagon 2610.00616v1},
+candidate proof, sections 2--3.
+\bibitem{lat} O. Babanskyy, Autocorrelation Phase Lattices on Cyclic Groups,
+\href{https://hexagonmath.org/2611.00241v1}{Hexagon 2611.00241v1}.
+\end{thebibliography}
+\end{document}
